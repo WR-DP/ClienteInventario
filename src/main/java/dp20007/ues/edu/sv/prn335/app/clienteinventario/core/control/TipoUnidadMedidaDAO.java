@@ -10,22 +10,7 @@ import java.io.Serializable;
 
 @Stateless
 @LocalBean
-public class TipoUnidadMedidaDAO extends InventarioDefaultDataAccess<TipoUnidadMedida, Object> implements Serializable {
+public class TipoUnidadMedidaDAO  implements Serializable {
 
-    @PersistenceContext(unitName = "InventarioPU")
-    private EntityManager em;
-
-    public TipoUnidadMedidaDAO() {
-        super(TipoUnidadMedida.class);
-    }
-
-    @Override
-    public EntityManager getEntityManager() {
-        return em;
-    }
-    @Override
-    public Class<TipoUnidadMedida> getEntityClass() {
-        return TipoUnidadMedida.class;
-    }
 
 }

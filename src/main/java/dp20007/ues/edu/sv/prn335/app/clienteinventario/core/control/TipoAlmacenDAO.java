@@ -10,32 +10,7 @@ import java.io.Serializable;
 
 @Stateless
 @LocalBean
-public class TipoAlmacenDAO extends InventarioDefaultDataAccess<TipoAlmacen, Object> implements Serializable {
-    @PersistenceContext(unitName = "InventarioPU")
-    private EntityManager em;
+public class TipoAlmacenDAO  implements Serializable {
 
-    public TipoAlmacenDAO() {
-        super(TipoAlmacen.class);
-    }
-
-    @Override
-    public EntityManager getEntityManager() {
-        return em;
-    }
-
-    @Override
-    public Class<TipoAlmacen> getEntityClass() {
-        return TipoAlmacen.class;
-    }
-
-    @Override
-    public TipoAlmacen findById(Object id) {
-        return super.findById(id);
-    }
-
-    @Override
-    public int count() throws IllegalStateException {
-        return super.count();
-    }
 
 }
