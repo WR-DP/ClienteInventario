@@ -1,5 +1,7 @@
 package dp20007.ues.edu.sv.prn335.app.clienteinventario.core.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 
@@ -7,6 +9,7 @@ import java.io.Serializable;
 
 @Entity
 @Table(name = "tipo_producto", schema = "public")
+@JsonIgnoreProperties(ignoreUnknown = true)
 @NamedQueries({
         @NamedQuery(name="TipoProducto.findByNombreLike", query = "SELECT t FROM TipoProducto t WHERE upper(t.nombre) like :nombre"),
         @NamedQuery(name="TipoProducto.findTiposPadre", query="SELECT t FROM TipoProducto t WHERE t.idTipoProductoPadre IS NULL ORDER BY t.nombre"),
@@ -74,6 +77,7 @@ public class TipoProducto implements Serializable {
     public void setComentarios(String comentarios) {
         this.comentarios = comentarios;
     }
+    @JsonIgnore
     public boolean isEmpty() {
         return this.id == null || this.id == 0;
     }

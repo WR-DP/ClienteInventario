@@ -63,6 +63,45 @@
             <version>2.2</version>
         </dependency>
 
+        <!-- API de JAX-RS (cliente) -->
+        <dependency>
+            <groupId>jakarta.ws.rs</groupId>
+            <artifactId>jakarta.ws.rs-api</artifactId>
+            <version>3.1.0</version>
+        </dependency>
+
+        <!-- Servlet API: provided (el contenedor la provee en runtime) -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Jackson para deserializar JSON -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.15.2</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.glassfish.jersey.core</groupId>
+            <artifactId>jersey-client</artifactId>
+            <version>4.0.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.glassfish.jersey.inject</groupId>
+            <artifactId>jersey-hk2</artifactId>
+            <version>4.0.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.glassfish.jersey.media</groupId>
+            <artifactId>jersey-media-json-jackson</artifactId>
+            <version>4.0.0</version>
+        </dependency>
+
 
     </dependencies>
 
@@ -127,6 +166,17 @@
                     <stripVersion>true</stripVersion>
                 </configuration>
             </plugin>
+
+            <!-- Plugin para ejecutar clases main en desarrollo -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <mainClass>dp20007.ues.edu.sv.prn335.app.clienteinventario.core.control.RestHealthCheck</mainClass>
+                </configuration>
+            </plugin>
+
         </plugins>
     </build>
 </project>
