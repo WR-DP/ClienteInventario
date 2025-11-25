@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="ClienteInventario">
+
+    <featureManager>
+        <feature>jakartaee-10.0</feature>
+    </featureManager>
+
+    <httpEndpoint id="defaultHttpEndpoint" httpPort="9080" httpsPort="9443" />
+
+    <basicRegistry id="basic" realm="BasicRealm">
+        <user name="admin" password="admin123"/>
+        <user name="dev" password="dev1234"/>
+    </basicRegistry>
+
+    <applicationManager autoExpand="true"/>
+
+    <ssl id="defaultSSLConfig" trustDefaultCerts="true" />
+
+
+</server>
